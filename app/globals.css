@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #1a1a2e;
+    color: #fff8e7;
+    font-family: 'VT323', monospace;
+    image-rendering: pixelated;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Press Start 2P', monospace;
+    line-height: 1.4;
+  }
+}
+
+@layer components {
+  .pixel-border {
+    border: 4px solid #fff8e7;
+    box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+  }
+
+  .pixel-border-pink {
+    border: 4px solid #ff006e;
+    box-shadow: 8px 8px 0px 0px #ff006e;
+  }
+
+  .pixel-btn {
+    @apply font-pixel text-xs px-6 py-4 border-4 border-pixel-cream bg-pixel-pink text-pixel-cream transition-all duration-100;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+
+  .pixel-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+  }
+
+  .pixel-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+  }
+
+  .pixel-card {
+    @apply bg-pixel-dark border-4 border-pixel-cream p-6;
+    box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+    image-rendering: pixelated;
+  }
+
+  .pixel-img {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+
+  .scanlines::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes pixel-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-pixel-float {
+  animation: pixel-float 2s ease-in-out infinite;
+}
